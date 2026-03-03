@@ -1,0 +1,4 @@
+# Goya Bringup Tools — Python Dependencies
+#
+# No external dependencies required.
+# All tools use Python 3.8+ standard library only (mmap, struct, argparse).
