@@ -1,0 +1,15 @@
+# Core (capture orchestrator + pipeline scaffolding)
+numpy>=1.24
+pyyaml>=6.0
+
+# Offline processing / inspection (uncomment as you build out the pipeline)
+# scipy>=1.10            # SLERP, interpolation for deskew
+# opencv-python>=4.8     # camera intrinsics, image I/O, projection overlays
+# open3d>=0.17           # point cloud inspection / visualization
+
+# Hardware SDKs — install only the ones for sensors you actually buy:
+# ouster-sdk            # Ouster lidar
+# pyserial              # u-blox / NMEA parsing
+# pyrtcm, pygnssutils   # RTK/NTRIP corrections for u-blox F9P
+
+# ROS 2 (rosbag2, vendor drivers) is installed via your ROS distro, not pip.
