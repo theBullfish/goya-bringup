@@ -1,0 +1,16 @@
+# Local rig config (copied from sensors.example.yaml) and calibration results
+config/sensors.yaml
+config/calibration.yaml
+
+# Recorded drives and exported datasets — large, never commit
+drives/
+datasets/
+*.bag
+*.db3
+*.bin
+*.pcd
+
+# Python
+__pycache__/
+*.pyc
+.venv/

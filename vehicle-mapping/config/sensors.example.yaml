@@ -1,0 +1,48 @@
+# Copy to config/sensors.yaml and edit to describe YOUR rig.
+# The orchestrator reads this; nothing about your sensor topology is hard-coded.
+
+rig:
+  name: my-vehicle
+  base_frame: lidar_top        # all extrinsics are expressed relative to this
+
+# Common clock source. See docs/time-sync.md.
+#   pps   - hardware PPS from GNSS disciplines sensors (best)
+#   ptp   - IEEE-1588 over ethernet
+#   host  - host arrival timestamps (least accurate; offsets in calibration.yaml)
+time_sync:
+  mode: pps
+  gnss_pps: true               # GNSS provides the PPS pulse
+  max_skew_ms: 5.0             # health alarms above this inter-sensor skew
+
+storage:
+  backend: rosbag2             # rosbag2 | raw
+  path: /data/drives           # fast NVMe, lots of free space
+  min_free_gb: 50              # health alarms below this
+
+lidar:
+  - id: lidar_top
+    driver: ouster             # ouster | livox | velodyne | sim
+    connection: 192.168.1.50   # or a device path, per driver
+    rate_hz: 10
+    has_builtin_imu: true
+
+cameras:
+  - id: cam_front
+    driver: v4l2               # v4l2 | gmsl | flir | sim
+    connection: /dev/video0
+    resolution: [1920, 1080]
+    rate_hz: 20
+    hardware_trigger: true     # triggered off PPS/strobe; see docs/time-sync.md
+    shutter: global
+
+gnss_ins:
+  id: ins_main
+  driver: ublox_f9p            # ublox_f9p | integrated_ins | sim
+  connection: /dev/ttyACM0
+  rate_hz: 100
+  rtk:
+    enabled: true
+    ntrip:
+      host: ""                 # NTRIP caster for RTK corrections (or local base)
+      port: 2101
+      mountpoint: ""
